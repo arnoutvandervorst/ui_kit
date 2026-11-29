@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 /// A filter pill ("All · Squat · Push"): white with a line border, ink when
-/// selected. Flat, fully rounded.
+/// selected. Flat, fully rounded. A `ChipTheme` with a `selectedColor` (and
+/// optionally a `backgroundColor`) recolours it, e.g. teal in a web console;
+/// without one it stays ink on white.
 class CustomChoiceChip extends StatelessWidget {
   final bool selected;
   final Widget label;
@@ -24,11 +26,15 @@ class CustomChoiceChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
+    final chipTheme = ChipTheme.of(context);
+    final picked = chipTheme.selectedColor ?? tokens.ink;
+    final ground = chipTheme.backgroundColor ?? tokens.surface;
     //* The chip theme's icon colour is muted and not state-aware: on the
     //* ink of a selected pill the icon turns with the label.
     final iconTheme = IconThemeData(color: selected ? tokens.surface : tokens.muted, size: 18);
     const shape = StadiumBorder();
-    final side = BorderSide(color: selected ? tokens.ink : tokens.line);
+    //* a themed background carries its own edge: no line around it
+    final side = BorderSide(color: selected ? picked : (chipTheme.backgroundColor == null ? tokens.line : ground));
     //* Pill: 13 px / 600 label, 36 px tall, 14 px sides.
     const padding = EdgeInsets.symmetric(horizontal: 6, vertical: 4);
     const labelPadding = EdgeInsets.symmetric(horizontal: 4);
@@ -52,8 +58,8 @@ class CustomChoiceChip extends StatelessWidget {
         showCheckmark: false,
         shape: shape,
         side: side,
-        backgroundColor: tokens.surface,
-        selectedColor: tokens.ink,
+        backgroundColor: ground,
+        selectedColor: picked,
         padding: padding,
         labelPadding: labelPadding,
         labelStyle: labelStyle,
@@ -70,8 +76,8 @@ class CustomChoiceChip extends StatelessWidget {
       showCheckmark: false,
       shape: shape,
       side: side,
-      backgroundColor: tokens.surface,
-      selectedColor: tokens.ink,
+      backgroundColor: ground,
+      selectedColor: picked,
       padding: padding,
       labelPadding: labelPadding,
       labelStyle: labelStyle,
