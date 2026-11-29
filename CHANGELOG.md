@@ -2,6 +2,10 @@
 
 All notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [semantic versioning](https://semver.org/) (pre-1.0: a minor bump may break the API). Each version is a git tag (`vX.Y.Z`) with a GitHub release.
 
+## [0.3.2] - 2026-11-29
+### Changed
+- `CustomSegmentedControl` / `CustomSegmentButton` follow a `ChipTheme`'s `selectedColor` (picked pill) and `backgroundColor` (track) when no explicit colours are given, the same choice colours as `CustomChoiceChip`.
+
 ## [0.3.1] - 2026-11-29
 ### Changed
 - `CustomChoiceChip` follows a `ChipTheme`'s `selectedColor` and `backgroundColor` when one is set (a themed background drops the line border); without them it stays ink on white.

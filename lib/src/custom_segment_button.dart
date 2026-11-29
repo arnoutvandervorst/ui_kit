@@ -28,8 +28,10 @@ class CustomSegmentButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final fill = isSelected ? (selectedColor ?? tokens.ink) : Colors.transparent;
-    final foreground = isSelected ? (selectedForeground ?? tokens.surface) : tokens.ink;
+    //* without explicit colours a ChipTheme's selectedColor picks the fill (the same choice colour as CustomChoiceChip)
+    final themed = ChipTheme.of(context).selectedColor;
+    final fill = isSelected ? (selectedColor ?? themed ?? tokens.ink) : Colors.transparent;
+    final foreground = isSelected ? (selectedForeground ?? (themed != null ? Colors.white : tokens.surface)) : tokens.ink;
 
     return Semantics(
       button: true,

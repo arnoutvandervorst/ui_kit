@@ -51,7 +51,8 @@ class CustomSegmentedControl<T> extends StatelessWidget {
     final tokens = context.tokens;
     return DecoratedBox(
       //* A pill track, the picked one in ink.
-      decoration: BoxDecoration(color: trackColor ?? tokens.line, borderRadius: BorderRadius.circular(kPillRadius)),
+      //* a ChipTheme's backgroundColor is the track when no trackColor is given
+      decoration: BoxDecoration(color: trackColor ?? ChipTheme.of(context).backgroundColor ?? tokens.line, borderRadius: BorderRadius.circular(kPillRadius)),
       child: Padding(
         padding: const EdgeInsets.all(2),
         child: Row(
