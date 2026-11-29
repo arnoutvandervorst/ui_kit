@@ -24,21 +24,46 @@ class CustomSegmentedControl<T> extends StatelessWidget {
   final T? selected;
   final ValueChanged<T>? onChanged;
 
-  const CustomSegmentedControl({super.key, required this.segments, required this.selected, this.onChanged});
+  /// The selected pill and its text (a section's colour); null: ink.
+  final Color? selectedColor;
+  final Color? selectedForeground;
+
+  /// The track; null: the line colour.
+  final Color? trackColor;
+
+  /// Segments as wide as their labels (a long one next to short ones) instead
+  /// of equal widths.
+  final bool fitLabels;
+
+  const CustomSegmentedControl({
+    super.key,
+    required this.segments,
+    required this.selected,
+    this.onChanged,
+    this.selectedColor,
+    this.selectedForeground,
+    this.trackColor,
+    this.fitLabels = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     return DecoratedBox(
       //* A pill track, the picked one in ink.
-      decoration: BoxDecoration(color: tokens.line, borderRadius: BorderRadius.circular(kPillRadius)),
+      decoration: BoxDecoration(color: trackColor ?? tokens.line, borderRadius: BorderRadius.circular(kPillRadius)),
       child: Padding(
         padding: const EdgeInsets.all(2),
         child: Row(
           children: [
             for (final segment in segments)
               Expanded(
+                //* fitLabels: the share of the width follows the label's length, plus
+                //* room for the padding, so a long word gets air and a short one stays a pill
+                flex: fitLabels ? segment.label.length + 6 : 1,
                 child: CustomSegmentButton(
+                  selectedColor: selectedColor,
+                  selectedForeground: selectedForeground,
                   label: segment.label,
                   dot: segment.dot,
                   done: segment.done,

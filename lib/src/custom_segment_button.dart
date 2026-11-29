@@ -10,13 +10,26 @@ class CustomSegmentButton extends StatelessWidget {
   final bool isSelected;
   final VoidCallback? onTap;
 
-  const CustomSegmentButton({super.key, required this.label, required this.isSelected, this.dot = false, this.done = false, this.onTap});
+  /// The selected fill and its text; null: ink with the surface colour.
+  final Color? selectedColor;
+  final Color? selectedForeground;
+
+  const CustomSegmentButton({
+    super.key,
+    required this.label,
+    required this.isSelected,
+    this.dot = false,
+    this.done = false,
+    this.onTap,
+    this.selectedColor,
+    this.selectedForeground,
+  });
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final fill = isSelected ? tokens.ink : Colors.transparent;
-    final foreground = isSelected ? tokens.surface : tokens.ink;
+    final fill = isSelected ? (selectedColor ?? tokens.ink) : Colors.transparent;
+    final foreground = isSelected ? (selectedForeground ?? tokens.surface) : tokens.ink;
 
     return Semantics(
       button: true,

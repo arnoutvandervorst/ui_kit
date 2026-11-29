@@ -2,6 +2,10 @@
 
 All notable changes to this package. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [semantic versioning](https://semver.org/) (pre-1.0: a minor bump may break the API). Each version is a git tag (`vX.Y.Z`) with a GitHub release.
 
+## [0.3.0] - 2026-11-29
+### Added
+- `CustomSegmentedControl`: `selectedColor` / `selectedForeground` for the picked pill, `trackColor` for the track, and `fitLabels` to size segments by their labels instead of equal widths. `CustomSegmentButton` takes the same two colours.
+
 ## [0.2.1] - 2026-11-27
 ### Fixed
 - `PageBody` declares the page gutter as applied only when its `padding` has a horizontal part; with a vertical-only padding its children apply the gutter themselves.
